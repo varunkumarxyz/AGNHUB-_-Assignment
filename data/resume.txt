@@ -1,0 +1,8 @@
+
+
+John Doe
+Email: john.doe@example.com
+Phone: +1 (555) 123-4567
+Skills: Java, HTML, CSS
+Experience: 0 years
+Education: Bachelor's in Computer Science

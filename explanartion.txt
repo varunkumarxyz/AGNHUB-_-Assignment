@@ -1,0 +1,26 @@
+FILE CONTAIN
+Data - Samples data
+output - samples data output
+static and templates -  CSS and HTML
+app - backend Code
+
+Short Explanation
+How resume data is extracted:
+The name is extracted from the first non-empty line that doesn’t contain keywords like "Email" or "Phone".
+Email and phone numbers are extracted using regular expressions that match the standard patterns.
+Skills are extracted by checking if the required keywords (e.g., Python, SQL, Git) are present in the resume text.
+Experience is identified by looking for numeric values indicating years of experience (e.g., "3 years").
+Education is extracted by checking for keywords like "Bachelor", "Master", and "PhD".
+
+How shortlisting rules are applied:
+A candidate is shortlisted if they possess all the required skills (Python, SQL, Git) and meet the minimum experience requirement (≥ 1 year).
+If any of these criteria are missing, the candidate is not shortlisted, and the reason is noted in the "Reason" column.
+
+Key assumptions or limitations:
+The system assumes that the name is the first non-empty line and that the text is in a standard format.
+It only supports PDF and TXT files, and text extraction from PDFs might not be perfect in all cases.
+The system currently only matches exact keywords for skills and education, so variations or synonyms might not be captured.
+
+One improvement I would add with more time:
+Implement Natural Language Processing (NLP) techniques to better handle variations in resume formats and structure, allowing for more flexible and accurate extraction of data (e.g., using libraries like spaCy for entity recognition).
+

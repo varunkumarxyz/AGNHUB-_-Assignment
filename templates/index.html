@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Parsing & Candidate Shortlisting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Resume Parsing & Candidate Shortlisting</h1>
+        <p>Upload multiple resumes to see the parsing and shortlisting results.</p>
+    </header>
+    
+    <!-- File Upload Form -->
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file">Choose multiple resume files:</label>
+        <input type="file" name="file" id="file" multiple required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <!-- Displaying Results -->
+    {% if resume_data %}
+    <div class="result">
+        <h2>Parsed Resume Data</h2>
+        <p><strong>Name:</strong> {{ resume_data.Name }}</p>
+        <p><strong>Email:</strong> {{ resume_data.Email }}</p>
+        <p><strong>Phone:</strong> {{ resume_data.Phone }}</p>
+        <p><strong>Skills:</strong> {{ resume_data.Skills }}</p>
+        <p><strong>Experience:</strong> {{ resume_data.Experience }} years</p>
+        <p><strong>Education:</strong> {{ resume_data.Education }}</p>
+
+        <h3>Shortlisting Status</h3>
+        <p><strong>Status:</strong> {{ resume_data.Shortlisted }}</p>
+        <p><strong>Reason for Rejection:</strong> {{ resume_data.Reason }}</p>
+
+        {% if file_ready %}
+        <div>
+            <a href="/download" class="download-btn">Download Shortlisted Candidates CSV</a>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <footer>
+        <p>&copy; 2023 Resume Parsing & Candidate Shortlisting Engine</p>
+    </footer>
+</body>
+</html>

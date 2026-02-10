@@ -1,0 +1,3 @@
+Name,Email,Phone,Skills,Experience,Education,Shortlisted,Reason
+John Doe,john.doe@example.com,+1 (555) 123-4567,[],0,Bachelor's,No,Missing required skills
+Varun Kumar,varunchhajer054@gmail.com,9119305400,"['Git', 'SQL', 'Python']",1,Bachelor's,Yes,
